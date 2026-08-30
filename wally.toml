@@ -7,3 +7,4 @@ license = "MIT"
 include = ["Packages"]
 exclude = [".gitignore", "aftman.toml", "selene.toml"]
 description = "A compatibility layer that allows the use of the Warp 1.0 API with Warp 1.1"
+repository = "https://github.com/Oreomial/warp-adapter"
