@@ -1,0 +1,9 @@
+[package]
+name = "oreomial/warp-adapter"
+version = "1.0.4"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+license = "MIT"
+include = ["Packages"]
+exclude = [".gitignore", "aftman.toml", "selene.toml"]
+description = "A compatibility layer that allows the use of the Warp 1.0 API with Warp 1.1"

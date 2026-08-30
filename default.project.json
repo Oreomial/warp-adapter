@@ -1,0 +1,12 @@
+{
+  "name": "warp-adapter",
+  "tree": {
+    "$path": "src",
+    "Warp": {
+      "$path": "Packages/Warp"
+    },
+    "Signal": {
+      "$path": "Packages/Signal"
+    }
+  }
+}
