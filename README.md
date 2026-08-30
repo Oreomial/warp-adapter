@@ -10,6 +10,7 @@ Based on [Warp](https://github.com/imezx/Warp).
 
 * This module does not support [ratelimit](https://imezx.github.io/Warp/api/1.0/ratelimit).
 * This module includes [`awaitReady`](https://imezx.github.io/Warp/api/1.1/client#awaitready) from the new API, which does not exist in the old API. Calling it is not required, but is highly recommended. It should only be called once, before any `.Client()` methods (e.g. at the beginning of your client module loader).
+* `Invoke` will never return `nil` as a valid response - a `nil` return means the request has not received an answer yet (e.g. no listener connected on the other side). This adapter retries internally until a non-`nil` response comes back. **If you need to send a value that can legitimately be empty/`nil`, use `Fire` instead of `Invoke`.** Returning `false` is fully supported and treated as a valid, legitimate response.
 
 ## Installation
 
