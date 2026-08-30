@@ -71,7 +71,7 @@ function events:Invoke(timeout, playerOrAny, ...)
             response = table.pack(Main.Invoke(self.Id, timeout, playerOrAny, ...))
         end
 
-        if table.unpack(response) then
+        if table.unpack(response) ~= nil then
             break
         else
             if count == 10 then
