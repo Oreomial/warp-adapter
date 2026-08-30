@@ -19,5 +19,6 @@ Add to your `wally.toml`:
 [dependencies]
 Warp = "Oreomial/warp-adapter@1.0.0"
 ```
+If you're using orginal Warp 1.0, you can replace your `Warp = "imezx/warp@1.0.14"` with this package, as the API is **(almost) identical**.
 
 <sub><i>If you've somehow ended up here and need this module but it's missing some methods, such as <code>DisconnectAll</code> or <code>FireExcept</code> or any other, please open an issue and I'll add them.</i></sub>
