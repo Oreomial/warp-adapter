@@ -41,28 +41,58 @@ local signals = {}
 events.__index = events
 
 function events:Connect(...)
-    return self.Main.Connect(self.Id, ...)
+    local Main = self.Server and Warp.Server() or Warp.Client()
+
+    return Main.Connect(self.Id, ...)
 end
 
 function events:Once(...)
-    return self.Main.Once(self.Id, ...)
+    local Main = self.Server and Warp.Server() or Warp.Client()
+
+    return Main.Once(self.Id, ...)
 end
 
 function events:Fire(...)
-    return self.Main.Fire(self.Id, ...)
+    local Main = self.Server and Warp.Server() or Warp.Client()
+    
+    return Main.Fire(self.Id, ...)
 end
 
-function events:Invoke(timeout, player, ...)
-    return self.Main.Invoke(self.Id, player, timeout, ...)
+function events:Invoke(timeout, playerOrAny, ...)
+    local Main = self.Server and Warp.Server() or Warp.Client()
+
+    local response
+    local count = 0
+
+    while true do
+        if self.Server then
+            response = table.pack(Main.Invoke(self.Id, playerOrAny, timeout, ...))
+        else
+            response = table.pack(Main.Invoke(self.Id, timeout, playerOrAny, ...))
+        end
+
+        if table.unpack(response) then
+            break
+        else
+            if count == 10 then
+                warn(`[Warp-Adapter]: Still yielding {self.Id}, make sure this event is connected on a server!`)
+            end
+            count += 1
+            task.wait(1)
+        end
+    end
+
+    return table.unpack(response)
 end
 
 function module.Server(id)
     local self = {
         Id = id,
-        Main = Warp.Server()
+        Server = true
     }
 
     setmetatable(self, events)
+    Warp.Server().reg_namespaces({id})
 
     return self
 end
@@ -70,7 +100,7 @@ end
 function module.Client(id)
     local self = {
         Id = id,
-        Main = Warp.Client()
+        Server = false
     }
 
     setmetatable(self, events)
