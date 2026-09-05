@@ -66,9 +66,9 @@ function events:Invoke(timeout, playerOrAny, ...)
 
     while true do
         if self.Server then
-            response = table.pack(Main.Invoke(self.Id, playerOrAny, timeout, ...))
+            response = table.pack(Main.Invoke(self.Id, playerOrAny, timeout, ...)) -- player
         else
-            response = table.pack(Main.Invoke(self.Id, timeout, playerOrAny, ...))
+            response = table.pack(Main.Invoke(self.Id, timeout, playerOrAny, ...)) -- any
         end
 
         if table.unpack(response) ~= nil then
