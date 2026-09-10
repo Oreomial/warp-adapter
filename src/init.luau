@@ -60,7 +60,11 @@ function events:Fire(...)
 end
 
 function events:Fires(...)
-    return self.Server and Warp.Server().Fires(self.Id, ...) or Warp.Client().Fire(self.Id, ...)
+    if self.Server then 
+        return Warp.Server().Fires(self.Id, ...) 
+    else 
+        return Warp.Client().Fire(self.Id, ...)
+    end
 end
 
 function events:Invoke(timeout, playerOrAny, ...)
