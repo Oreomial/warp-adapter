@@ -17,6 +17,7 @@ type WarpEvents = {
     Connect: (self: WarpEvents, callback: (...any) -> ()) -> WarpConnection,
 	Once: (self: WarpEvents, callback: (...any) -> ()) -> WarpConnection,
 	Fire: (self: WarpEvents, ...any) -> (),
+	Fires: (self: WarpEvents, ...any) -> (),
 	Invoke: (self: WarpEvents, timeout: number?, player: Player, ...any) -> any,
 }
 
@@ -56,6 +57,10 @@ function events:Fire(...)
     local Main = self.Server and Warp.Server() or Warp.Client()
     
     return Main.Fire(self.Id, ...)
+end
+
+function events:Fires(...)
+    return self.Server and Warp.Server().Fires(self.Id, ...) or Warp.Client().Fire(self.Id, ...)
 end
 
 function events:Invoke(timeout, playerOrAny, ...)
