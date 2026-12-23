@@ -18,7 +18,7 @@ Add to your `wally.toml`:
 
 ```toml
 [dependencies]
-Warp = "Oreomial/warp-adapter@1.0.0"
+Warp = "Oreomial/warp-adapter@1.1.3"
 ```
 If you're using orginal Warp 1.0, you can replace your `Warp = "imezx/warp@1.0.14"` with this package, as the API is **(almost) identical**.
 
